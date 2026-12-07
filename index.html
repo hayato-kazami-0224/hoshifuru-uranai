@@ -1,0 +1,541 @@
+<!doctype html>
+<!-- 星降る占い Ver.2.0 本格版 (2026-11-27): 星降る性格診断・Ver.1.0とは別プロジェクト。単一HTML・完全オフライン・外部送信なし。西洋天体位置は簡易天文計算、日本の暦注は伝統的な暦の計算ルールで算出。文面はすべてオリジナル。 -->
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="color-scheme" content="light"><meta name="description" content="生年月日から本命星・干支・太陽と月の星座を求め、今日の暦注（日干支・九星・六曜・十二直・二十八宿・旧暦）と運勢を届ける娯楽用の占いです。無料・登録不要、入力は外部送信しません。"><meta name="theme-color" content="#f6f2ff"><meta property="og:title" content="星降る占い 本格版｜開運暦とホロスコープで読む今日の運勢"><meta property="og:description" content="生年月日から本命星・干支・太陽と月の星座を求め、今日の暦注（日干支・九星・六曜・十二直・二十八宿・旧暦）と運勢を届ける娯楽用の占いです。無料・登録不要、入力は外部送信しません。"><meta property="og:type" content="website"><meta property="og:url" content="https://hayato-kazami-0224.github.io/hoshifuru-uranai/"><meta property="og:image" content="https://hayato-kazami-0224.github.io/hoshifuru-uranai/ogp.png"><meta name="twitter:card" content="summary_large_image"><title>星降る占い 本格版｜開運暦とホロスコープで読む今日の運勢</title><style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;color:#302745;background:#f6f2ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 4%,#f9dcea,transparent 35%),radial-gradient(circle at 100% 25%,#d8e7ff,transparent 45%),#f6f2ff;min-height:100vh;line-height:1.85}
+.wrap{max-width:740px;margin:0 auto;padding:18px 13px calc(70px + env(safe-area-inset-bottom))}
+.hero{text-align:center;padding:20px 12px 14px}.eyebrow{font-size:11px;letter-spacing:.18em;font-weight:800;color:#79649b}
+.hero h1{font-size:clamp(25px,7vw,38px);margin:4px 0;color:#60459c}.subtitle{margin:4px;color:#716b80;font-size:14px}
+.stars{font-size:18px;letter-spacing:.35em;color:#b79ade;text-align:center}
+.panel{background:#fffdfefa;border:1px solid #ebe2f4;border-radius:23px;padding:21px 18px;margin:12px 0;box-shadow:0 12px 32px #57427713}
+.panel h2{font-size:17px;color:#60459c;margin:2px 0 8px}
+label{display:block;font-weight:700;color:#4c3866;margin:14px 0 6px;font-size:14px}
+input,select{width:100%;padding:13px 14px;border:1px solid #d9cdec;border-radius:13px;font-size:16px;background:#fff;color:#302745;min-height:48px}
+input:focus,select:focus{outline:3px solid #9573d0;outline-offset:2px}
+.checkline{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;color:#4c3866}
+.checkline input{width:20px;height:20px;min-height:20px;padding:0}
+.btn{background:#7854b5;color:#fff;border:0;padding:14px 17px;border-radius:15px;font-weight:750;font-size:16px;cursor:pointer;min-height:48px;width:100%;margin-top:20px}
+.btn.outline{background:#fff;border:1px solid #cdbce5;color:#634998}
+.btn:focus-visible{outline:3px solid #9573d0;outline-offset:3px}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.btnrow>.btn{flex:1;width:auto;margin-top:0}
+.tiny{color:#756e80;font-size:12px}.muted{color:#716b80}.error{color:#b00020;font-size:13px;min-height:1.4em;margin-top:8px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}.chip{background:#f4edfb;padding:5px 10px;border-radius:50px;font-size:12px;color:#6e509b;font-weight:700}
+.badge{display:inline-block;background:#ffe9a8;color:#7a5b00;border-radius:50px;padding:3px 12px;font-size:13px;font-weight:800;margin-left:8px}
+.result-head{text-align:center}.result-head .sign{font-size:clamp(24px,6vw,32px);font-weight:800;color:#60459c;margin:2px 0}
+.score{display:flex;justify-content:space-between;align-items:center;padding:9px 2px;border-bottom:1px dashed #e6dcf2;font-size:15px}
+.score:last-of-type{border-bottom:none}.score .stars2{color:#e6a817;letter-spacing:.08em;font-size:16px;white-space:nowrap}
+.prow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 2px;border-bottom:1px dashed #e6dcf2;font-size:15px}
+.prow:last-of-type{border-bottom:none}.prow .pl{font-weight:700;color:#4c3866;white-space:nowrap}.prow .pv{color:#60459c;font-weight:700;text-align:right}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}@media(max-width:520px){.grid{grid-template-columns:1fr}}
+.cell{background:#f8f4fd;border-radius:15px;padding:12px;text-align:center}.cell .k{font-size:11px;color:#79649b;font-weight:800;letter-spacing:.08em}.cell .v{font-weight:700;color:#4c3866}
+.card{background:linear-gradient(135deg,#efe7fb,#fdeef6);border:1px solid #e2d3f2;border-radius:17px;padding:16px;text-align:center;margin-top:14px}
+.card .arcana{font-size:20px;font-weight:800;color:#60459c}.card .kw{color:#6e509b;font-weight:700;font-size:13px}
+.msg{font-size:16px;margin:12px 0 4px}.hidden{display:none}
+.disclaimer{background:#fff8e6;border:1px solid #f0dfae;border-radius:15px;padding:12px 14px;font-size:12.5px;color:#6b5a1e;margin-top:14px;line-height:1.7}
+footer{text-align:center;color:#9a92a8;font-size:12px;margin-top:22px;line-height:1.7}
+</style></head><body>
+<div class="wrap">
+<div class="hero">
+<div class="stars" aria-hidden="true">✦ ✧ ✦</div>
+<div class="eyebrow">HOSHIFURU URANAI — KAIUN CALENDAR EDITION</div>
+<h1>星降る占い 本格版</h1>
+<p class="subtitle">日本の開運暦と星の計算から読む、あなたと今日の運勢。<br><span id="todayLabel"></span></p>
+<div class="chips"><span class="chip">九星気学・暦注つき</span><span class="chip">天文計算で惑星位置を算出</span><span class="chip">無料・登録不要</span><span class="chip">入力は外部送信しません</span></div>
+</div>
+
+<section class="panel" id="inputPanel">
+<form id="uranaiForm" novalidate>
+<label for="nameInput">お名前（任意・ニックネームでOK）</label>
+<input id="nameInput" type="text" maxlength="30" autocomplete="off" placeholder="例：はるか">
+<label for="birthInput">生年月日（必須）</label>
+<input id="birthInput" type="date" required min="1900-01-01" max="2100-12-31">
+<label for="timeInput">出生時刻（分かれば）</label>
+<input id="timeInput" type="time">
+<div class="checkline"><input id="timeUnknown" type="checkbox"><span>出生時刻は不明</span></div>
+<label for="placeInput">出生地（都道府県）</label>
+<select id="placeInput"></select>
+<label for="concernInput">いちばん気になること</label>
+<select id="concernInput">
+<option value="all">全体</option>
+<option value="love">恋愛</option>
+<option value="work">仕事・勉強</option>
+<option value="money">お金</option>
+<option value="people">人間関係</option>
+</select>
+<p class="error" id="formError" role="alert"></p>
+<button class="btn" type="submit">私の星と今日の暦を見る ✦</button>
+<p class="tiny">本命星・干支は生年月日から、太陽・月・惑星の星座は出生日時から天文計算で求めます。出生時刻が分かると、西洋占星術のアセンダントとMC（天頂）も出せます。時刻不明の場合は正午（日本時間）で計算するため、月星座は境界付近でずれることがあります。出生地は47都道府県から選べ、座標は県庁所在地で計算します。</p>
+</form>
+</section>
+
+<section class="panel hidden" id="resultPanel" aria-live="polite">
+<div class="result-head">
+<div class="stars" aria-hidden="true">✦ ✧ ✦</div>
+<p class="muted" id="resultDate" style="margin:4px"></p>
+<div class="sign" id="resultSign"></div>
+<p id="resultPerson" style="margin:2px"></p>
+</div>
+
+<h2>あなたの九星</h2>
+<div id="koyomiBirthRows"></div>
+<p class="msg" id="honmeiText"></p>
+
+<h2 style="margin-top:20px">あなたの星（ホロスコープ）</h2>
+<div id="natalRows"></div>
+<p class="msg" id="sunText"></p>
+<p class="msg" id="moonText"></p>
+<p class="tiny" id="ascNote"></p>
+
+<h2 style="margin-top:20px">今日の暦</h2>
+<div id="todayKoyomiRows"></div>
+<p class="msg" id="yearTheme"></p>
+<p class="msg" id="todaySky"></p>
+<p class="msg" id="aspectText"></p>
+<div id="scores"></div>
+<p class="msg" id="concernAdvice"></p>
+<div class="card">
+<div class="tiny" style="letter-spacing:.12em;font-weight:800;color:#79649b">今日の一枚（タロット大アルカナ）</div>
+<div class="arcana" id="arcanaName"></div>
+<div class="kw" id="arcanaKeyword"></div>
+<div id="arcanaAdvice"></div>
+</div>
+<div class="grid">
+<div class="cell"><div class="k">ラッキーカラー</div><div class="v" id="luckyColor"></div></div>
+<div class="cell"><div class="k">ラッキーアイテム</div><div class="v" id="luckyItem"></div></div>
+<div class="cell"><div class="k">ラッキーナンバー</div><div class="v" id="luckyNumber"></div></div>
+</div>
+<div class="btnrow">
+<button class="btn" type="button" id="copyBtn">結果をコピーしてシェア</button>
+<button class="btn outline" type="button" id="backBtn">入力に戻る</button>
+</div>
+<p class="tiny" id="copyStatus" role="status"></p>
+</section>
+
+<div class="disclaimer">
+<strong>ご利用の前に：</strong>この占いは娯楽のためのものです。結果は気持ちを整えるヒントとしてお楽しみください。健康・寿命・投資やお金の判断・結婚や離婚など、人生の大切な決断を占いの結果だけで決めたり、断定的に示したりするものではありません。大切なことは、信頼できる専門家や身近な人にも相談しながらご判断ください。
+</div>
+
+<footer>星降る占い Ver.2.0 本格版 ｜ 日本の暦注（干支・九星・六曜・十二直・二十八宿・旧暦・節気）は、伝統的な暦の計算ルールで算出しています（日の九星は冬至・夏至で向きを切り替える簡易方式）。西洋の天体位置は Paul Schlyter の公開アルゴリズムによる簡易天文計算（暦表の現代的な計算版）で、Swiss Ephemeris 等の高精度な暦そのものではなく、専門的な暦とわずかにずれる場合があります。星評価・ラッキーアイテム・今日の一枚は、計算結果に楽しい要素を組み合わせたエンタメ部分です。文面はすべてこの占いのオリジナルです。入力した情報はこの端末の中だけで使われ、外部に送信されません。</footer>
+</div>
+
+<script>
+"use strict";
+/* ================= 共通ユーティリティ ================= */
+var D2R = Math.PI/180;
+function rev(x){ return x - Math.floor(x/360)*360; }
+function sind(x){ return Math.sin(rev(x)*D2R); }
+function cosd(x){ return Math.cos(rev(x)*D2R); }
+function tand(x){ return Math.tan(rev(x)*D2R); }
+function atan2d(y,x){ return rev(Math.atan2(y,x)/D2R); }
+function jdn(y,m,d){ var a=Math.floor((14-m)/12); var y2=y+4800-a; var m2=m+12*a-3; return d + Math.floor((153*m2+2)/5) + 365*y2 + Math.floor(y2/4) - Math.floor(y2/100) + Math.floor(y2/400) - 32045; }
+function jdFromUTC(y,m,d,utHours){ return jdn(y,m,d) - 0.5 + utHours/24; }
+function civilFromJDN(j){ var a=j+32044; var b=Math.floor((4*a+3)/146097); var c=a-Math.floor(146097*b/4); var dd=Math.floor((4*c+3)/1461); var e=c-Math.floor(1461*dd/4); var mm=Math.floor((5*e+2)/153); return { y:100*b+dd-4800+Math.floor(mm/10), m:mm+3-12*Math.floor(mm/10), d:e-Math.floor((153*mm+2)/5)+1 }; }
+function todayJST(){
+  var parts = new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+  var y="",m="",d="";
+  parts.forEach(function(p){ if(p.type==="year")y=p.value; if(p.type==="month")m=p.value; if(p.type==="day")d=p.value; });
+  return { y:Number(y), m:Number(m), d:Number(d), key:y+"-"+m+"-"+d, label:y+"年"+Number(m)+"月"+Number(d)+"日" };
+}
+function hashString(str){ var h=2166136261>>>0; for(var i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,16777619); } return h>>>0; }
+function mulberry32(seed){ var a=seed>>>0; return function(){ a|=0; a=(a+0x6D2B79F5)|0; var t=Math.imul(a^(a>>>15),1|a); t=(t+Math.imul(t^(t>>>7),61|t))^t; return ((t^(t>>>14))>>>0)/4294967296; }; }
+function starText(n){ var s=""; for(var i=0;i<5;i++) s += (i<n?"★":"☆"); return s; }
+
+/* ================= 西洋：簡易天文計算（Paul Schlyter の公開アルゴリズム） ================= */
+function elements(name,d){
+  switch(name){
+    case "sun": return {N:0,i:0,w:282.9404+4.70935e-5*d,a:1.0,e:0.016709-1.151e-9*d,M:356.0470+0.9856002585*d};
+    case "moon": return {N:125.1228-0.0529538083*d,i:5.1454,w:318.0634+0.1643573223*d,a:60.2666,e:0.054900,M:115.3654+13.0649929509*d};
+    case "mercury": return {N:48.3313+3.24587e-5*d,i:7.0047+5.00e-8*d,w:29.1241+1.01444e-5*d,a:0.387098,e:0.205635+5.59e-10*d,M:168.6562+4.0923344368*d};
+    case "venus": return {N:76.6799+2.46590e-5*d,i:3.3946+2.75e-8*d,w:54.8910+1.38374e-5*d,a:0.723330,e:0.006773-1.302e-9*d,M:48.0052+1.6021302244*d};
+    case "mars": return {N:49.5574+2.11081e-5*d,i:1.8497+1.78e-8*d,w:286.5016+2.92961e-5*d,a:1.523688,e:0.093405+2.516e-9*d,M:18.6021+0.5240207766*d};
+    case "jupiter": return {N:100.4542+2.76854e-5*d,i:1.3032-1.557e-7*d,w:273.8777+1.64505e-5*d,a:5.20256,e:0.048498+4.469e-9*d,M:19.8950+0.0830853001*d};
+    case "saturn": return {N:113.6634+2.38980e-5*d,i:2.4886-1.081e-7*d,w:339.3939+2.97661e-5*d,a:9.55475,e:0.055546-9.499e-9*d,M:316.9670+0.0334442282*d};
+  }
+}
+function keplerE(M,e){ M=rev(M); var E=M+(180/Math.PI)*e*sind(M)*(1+e*cosd(M)); for(var k=0;k<8;k++){ E=E-(E-(180/Math.PI)*e*sind(E)-M)/(1-e*cosd(E)); } return E; }
+function orbitalPos(el){ var E=keplerE(el.M,el.e); var xv=el.a*(cosd(E)-el.e); var yv=el.a*(Math.sqrt(1-el.e*el.e)*sind(E)); var v=atan2d(yv,xv); var r=Math.sqrt(xv*xv+yv*yv); var u=v+el.w;
+  var xh=r*(cosd(el.N)*cosd(u)-sind(el.N)*sind(u)*cosd(el.i)); var yh=r*(sind(el.N)*cosd(u)+cosd(el.N)*sind(u)*cosd(el.i)); var zh=r*(sind(u)*sind(el.i));
+  return { lon:atan2d(yh,xh), x:xh, y:yh, z:zh, r:r }; }
+function sunGeo(jd){ var d=jd-2451543.5; var el=elements("sun",d); var E=keplerE(el.M,el.e); var xv=el.a*(cosd(E)-el.e); var yv=el.a*(Math.sqrt(1-el.e*el.e)*sind(E)); var v=atan2d(yv,xv); var r=Math.sqrt(xv*xv+yv*yv); var lon=rev(v+el.w); return { lon:lon, x:r*cosd(lon), y:r*sind(lon), M:rev(el.M), w:el.w }; }
+function moonGeo(jd){ var d=jd-2451543.5; var el=elements("moon",d); var pos=orbitalPos(el); var sun=sunGeo(jd); var Ms=sun.M, Mm=rev(el.M);
+  var Lm=rev(el.N+el.w+el.M); var Ls=rev(Ms+sun.w); var D=rev(Lm-Ls); var F=rev(Lm-el.N);
+  var p=-1.274*sind(Mm-2*D)+0.658*sind(2*D)-0.186*sind(Ms)-0.059*sind(2*Mm-2*D)-0.057*sind(Mm-2*D+Ms)+0.053*sind(Mm+2*D)+0.046*sind(2*D-Ms)+0.041*sind(Mm-Ms)-0.035*sind(D)-0.031*sind(Mm+Ms)-0.015*sind(2*F-2*D)+0.011*sind(Mm-4*D);
+  return { lon:rev(pos.lon+p) }; }
+function planetGeo(jd,name){ var d=jd-2451543.5; var el=elements(name,d); var pos=orbitalPos(el); var s=sunGeo(jd); return { lon:atan2d(pos.y+s.y, pos.x+s.x) }; }
+function ascMc(jd,lat,lonE){ var d=jd-2451543.5; var s=sunGeo(jd); var Ls=rev(s.M+s.w); var gmst0=rev(Ls+180)/15; var ut=((jd+0.5)%1)*24; var lst=gmst0+ut*1.0027379+lonE/15; var ramc=rev(lst*15); var eps=23.4393-3.563e-7*d;
+  var asc=atan2d(cosd(ramc), -(sind(ramc)*cosd(eps)+tand(lat)*sind(eps)));
+  var mc=atan2d(tand(ramc), cosd(eps)); var diff=rev(mc-ramc); if(diff>90&&diff<270) mc=rev(mc+180);
+  return { asc:asc, mc:mc }; }
+var SIGN_NAMES=["牡羊座","牡牛座","双子座","蟹座","獅子座","乙女座","天秤座","蠍座","射手座","山羊座","水瓶座","魚座"];
+var SIGN_SYMBOLS=["♈","♉","♊","♋","♌","♍","♎","♏","♐","♑","♒","♓"];
+function signOf(lon){ var idx=Math.floor(rev(lon)/30); var deg=rev(lon)-idx*30; return { idx:idx, name:SIGN_NAMES[idx], symbol:SIGN_SYMBOLS[idx], deg:deg, label:SIGN_NAMES[idx]+" "+deg.toFixed(1)+"°" }; }
+var MOON_PHASE_NAMES=["新月","若月","上弦の月","十三夜の月","満月","居待月","下弦の月","有明月"];
+var NEW_MOON_JD = jdFromUTC(2000,1,6,18+14/60);
+var SYNODIC = 29.530588853;
+function moonPhase(jd){ var age=((jd-NEW_MOON_JD)%SYNODIC+SYNODIC)%SYNODIC; var idx=Math.floor(age/(SYNODIC/8))%8; return { age:age, name:MOON_PHASE_NAMES[idx] }; }
+
+/* ================= 日本の暦（伝統的な暦の計算ルール） ================= */
+var STEMS="甲乙丙丁戊己庚辛壬癸", BRANCHES="子丑寅卯辰巳午未申酉戌亥";
+var ANIMALS=["ねずみ","うし","とら","うさぎ","たつ","へび","うま","ひつじ","さる","とり","いぬ","いのしし"];
+function dayPillarIndex(j){ return ((j+49)%60+60)%60; }
+function pillarName(idx){ return STEMS[idx%10]+BRANCHES[idx%12]; }
+var STAR_NAMES=["","一白水星","二黒土星","三碧木星","四緑木星","五黄土星","六白金星","七赤金星","八白土星","九紫火星"];
+function yearStar(year){ return (((3-(year-2024)-1)%9)+9)%9+1; }
+function effectiveYear(y,m,sunLon){ if(m===1) return y-1; if(m===2) return sunLon<315 ? y-1 : y; return y; }
+function yearPillarIndex(effY){ return ((effY-1984)%60+60)%60; }
+function monthBranch(sunLon){ var sector=Math.floor(rev(sunLon-315)/30); return (2+sector)%12; }
+var CHOKU=["建","除","満","平","定","執","破","危","成","収","開","閉"];
+function chokuName(dayBranch,sunLon){ return CHOKU[((dayBranch-monthBranch(sunLon))%12+12)%12]; }
+var SHUKU=["角宿","亢宿","氐宿","房宿","心宿","尾宿","箕宿","斗宿","牛宿","女宿","虚宿","危宿","室宿","壁宿","奎宿","婁宿","胃宿","昴宿","畢宿","觜宿","参宿","井宿","鬼宿","柳宿","星宿","張宿","翼宿","軫宿"];
+function shukuName(j){ return SHUKU[((j+11)%28+28)%28]; }
+function isYangPeriod(m,d){ return (m===12&&d>=21)||(m<6)||(m===6&&d<21); }
+var ANCHOR_JDN = jdn(2027,1,1); /* 2027-01-01 の日の九星は八白（開運暦2027年1月ページと照合済み） */
+function dayStar(j){
+  var star=8, cur=ANCHOR_JDN;
+  if(j===cur) return star;
+  var step = j>cur ? 1 : -1;
+  while(cur!==j){
+    if(step>0){ cur++; var c=civilFromJDN(cur); star += isYangPeriod(c.m,c.d) ? 1 : -1; }
+    else { var c2=civilFromJDN(cur); star -= isYangPeriod(c2.m,c2.d) ? 1 : -1; cur--; }
+    star = ((star-1)%9+9)%9+1;
+  }
+  return star;
+}
+var LUNAR_INFO=[0x04bd8,0x04ae0,0x0a570,0x054d5,0x0d260,0x0d950,0x16554,0x056a0,0x09ad0,0x055d2,0x04ae0,0x0a5b6,0x0a4d0,0x0d250,0x1d255,0x0b540,0x0d6a0,0x0ada2,0x095b0,0x14977,0x04970,0x0a4b0,0x0b4b5,0x06a50,0x06d40,0x1ab54,0x02b60,0x09570,0x052f2,0x04970,0x06566,0x0d4a0,0x0ea50,0x06e95,0x05ad0,0x02b60,0x186e3,0x092e0,0x1c8d7,0x0c950,0x0d4a0,0x1d8a6,0x0b550,0x056a0,0x1a5b4,0x025d0,0x092d0,0x0d2b2,0x0a950,0x0b557,0x06ca0,0x0b550,0x15355,0x04da0,0x0a5b0,0x14573,0x052b0,0x0a9a8,0x0e950,0x06aa0,0x0aea6,0x0ab50,0x04b60,0x0aae4,0x0a570,0x05260,0x0f263,0x0d950,0x05b57,0x056a0,0x096d0,0x04dd5,0x04ad0,0x0a4d0,0x0d4d4,0x0d250,0x0d558,0x0b540,0x0b6a0,0x195a6,0x095b0,0x049b0,0x0a974,0x0a4b0,0x0b27a,0x06a50,0x06d40,0x0af46,0x0ab60,0x09570,0x04af5,0x04970,0x064b0,0x074a3,0x0ea50,0x06b58,0x055c0,0x0ab60,0x096d5,0x092e0,0x0c960,0x0d954,0x0d4a0,0x0da50,0x07552,0x056a0,0x0abb7,0x025d0,0x092d0,0x0cab5,0x0a950,0x0b4a0,0x0baa4,0x0ad50,0x055d9,0x04ba0,0x0a5b0,0x15176,0x052b0,0x0a930,0x07954,0x06aa0,0x0ad50,0x05b52,0x04b60,0x0a6e6,0x0a4e0,0x0d260,0x0ea65,0x0d530,0x05aa0,0x076a3,0x096d0,0x04afb,0x04ad0,0x0a4d0,0x1d0b6,0x0d250,0x0d520,0x0dd45,0x0b5a0,0x056d0,0x055b2,0x049b0,0x0a577,0x0a4b0,0x0aa50,0x1b255,0x06d20,0x0ada0,0x14b63,0x09370,0x049f8,0x04970,0x064b0,0x168a6,0x0ea50,0x06b20,0x1a6c4,0x0aae0,0x0a2e0,0x0d2e3,0x0c960,0x0d557,0x0d4a0,0x0da50,0x05d55,0x056a0,0x0a6d0,0x055d4,0x052d0,0x0a9b8,0x0a950,0x0b4a0,0x0b6a6,0x0ad50,0x055a0,0x0aba4,0x0a5b0,0x052b0,0x0b273,0x06930,0x07337,0x06aa0,0x0ad50,0x14b55,0x04b60,0x0a570,0x054e4,0x0d160,0x0e968,0x0d520,0x0daa0,0x16aa6,0x056d0,0x04ae0,0x0a9d4,0x0a2d0,0x0d150,0x0f252,0x0d520];
+function leapMonth(y){ return LUNAR_INFO[y-1900]&0xf; }
+function leapDays(y){ if(leapMonth(y)) return (LUNAR_INFO[y-1900]&0x10000)?30:29; return 0; }
+function lunarMonthDays(y,m){ return (LUNAR_INFO[y-1900]&(0x10000>>m))?30:29; }
+function lunarYearDays(y){ var s=348; for(var i=0x8000;i>0x8;i>>=1) s += (LUNAR_INFO[y-1900]&i)?1:0; return s+leapDays(y); }
+function solarToLunar(y,m,d){
+  var offset = jdn(y,m,d) - jdn(1900,1,31);
+  var ly = 1900;
+  while(ly<2101 && offset>=lunarYearDays(ly)){ offset -= lunarYearDays(ly); ly++; }
+  var leap = leapMonth(ly), lm = 1, isLeap = false;
+  while(lm<13){
+    if(leap>0 && lm===leap+1 && !isLeap){ lm--; isLeap=true; var md0=leapDays(ly); if(offset<md0){ lm++; break; } offset-=md0; }
+    else { var md=lunarMonthDays(ly,lm); if(offset<md) break; offset-=md; }
+    if(isLeap && lm===leap+1) isLeap=false;
+    lm++;
+  }
+  return { year:ly, month:lm, day:offset+1, leap:isLeap };
+}
+var ROKUYO=["大安","赤口","先勝","友引","先負","仏滅"];
+function rokuyoName(lunar){ return ROKUYO[(lunar.month+lunar.day)%6]; }
+var SEKKI=["立春","雨水","啓蟄","春分","清明","穀雨","立夏","小満","芒種","夏至","小暑","大暑","立秋","処暑","白露","秋分","寒露","霜降","立冬","小雪","大雪","冬至","小寒","大寒"];
+function sekkiIndex(sunLon){ return Math.floor(rev(sunLon-315)/15); }
+function sekkiName(sunLon){ return SEKKI[sekkiIndex(sunLon)]; }
+function nextSekkiName(sunLon){ return SEKKI[(sekkiIndex(sunLon)+1)%24]; }
+function seasonOf(sunLon){ var x=rev(sunLon-315); if(x<90) return "spring"; if(x<180) return "summer"; if(x<270) return "autumn"; return "winter"; }
+var TENSHA_TARGET={ spring:14, summer:30, autumn:44, winter:0 };
+function isTenshaDay(j,sunLon){ return dayPillarIndex(j)===TENSHA_TARGET[seasonOf(sunLon)]; }
+function sunLonNoonJST(y,m,d){ return sunGeo(jdFromUTC(y,m,d,3)).lon; }
+
+/* ================= 解釈テキスト（すべてオリジナル） ================= */
+var HONMEI_TEXT={
+1:"一白水星の人は、静かな水のように場に合わせて形を変えられる柔軟さが持ち味。聞き上手で、相手の本音をそっと引き出す力があります。流れに身を任せすぎず、自分の気持ちも大切にすると、運が巡りやすくなります。",
+2:"二黒土星の人は、畑を耕すようにコツコツ積み上げる努力家。目立たなくても、周りの土台を支える存在です。抱え込みすぎず、人に頼ることも覚えると、積み上げたものが大きく実ります。",
+3:"三碧木星の人は、春の芽吹きのような勢いと明るさが持ち味。思い立ったら早い行動力が魅力です。勢い任せになる前に一度深呼吸すると、チャンスを逃しにくくなります。",
+4:"四緑木星の人は、風のように人と人をやわらかくつなぐ調整役。縁を大切にする姿勢が、長い目で見た幸運を運んできます。迷いすぎる時は、信頼できる一人に相談を。",
+5:"五黄土星の人は、中心にどっしり構える存在感と粘り強さが持ち味。周りを巻き込む力がありますが、頑固になりすぎない柔らかさが開運の鍵。立て直す力は人一倍です。",
+6:"六白金星の人は、凛とした責任感と完璧を目指す姿勢が持ち味。頼られることが多く、組織の中でも光ります。力を抜く時間を意識して作ると、判断力がさらに冴えます。",
+7:"七赤金星の人は、実りの秋のような豊かさと楽しむ力の持ち主。会話上手で場を和ませる才能があります。楽しみごととやるべきことの区切りをつけると、運気が安定します。",
+8:"八白土星の人は、山のように静かに見えて、内側で大きく切り替える力を持つ人。節目ごとに生まれ変わるような転機を経験しやすい星です。焦らず、止まって考える時間も味方に。",
+9:"九紫火星の人は、炎のような情熱とひらめきが持ち味。感性が鋭く、美しいもの・新しいものに心が動きます。感情の波を否定せず、言葉を選んで伝えると、魅力がそのまま力になります。"
+};
+var SUN_TEXT=[
+"牡羊座の太陽は、まず動いてみることで道を開く人。素直な情熱が周りを引っ張ります。",
+"牡牛座の太陽は、自分のペースと心地よさを大切にする人。五感の豊かさが強みです。",
+"双子座の太陽は、好奇心が羅針盤の人。言葉と情報を行き来しながら世界を広げます。",
+"蟹座の太陽は、身近な人を守る温かさが中心にある人。安心できる場所作りが得意です。",
+"獅子座の太陽は、堂々と表現することで輝く人。素直な喜びが周りの元気になります。",
+"乙女座の太陽は、細やかな気配りと整える力が光る人。丁寧さが信頼を生みます。",
+"天秤座の太陽は、バランス感覚と美意識に優れた人。人との調和の中に自分の軸があります。",
+"蠍座の太陽は、物事の深いところまで見つめる人。本気になった時の集中力は抜群です。",
+"射手座の太陽は、遠くを目指す冒険心の持ち主。自由な発想が可能性を広げます。",
+"山羊座の太陽は、目標に向かって着実に登る人。積み重ねる力が確かな実績になります。",
+"水瓶座の太陽は、独自の視点で未来を考える人。常識にとらわれない発想が魅力です。",
+"魚座の太陽は、感受性豊かに人の気持ちに寄り添える人。想像力が優しさの源です。"
+];
+var MOON_TEXT=[
+"月が牡羊座の人は、気持ちの切り替えが早く、嬉しいことも悔しいことも素直に出せるタイプ。まず試すと心が落ち着きます。",
+"月が牡牛座の人は、穏やかな時間とおいしいもの・心地よいものに安心するタイプ。急かされない環境で力を発揮します。",
+"月が双子座の人は、おしゃべりや読みものなど、情報を取り入れることで気持ちが整うタイプ。気分転換が上手です。",
+"月が蟹座の人は、安心できる人と場所が心の栄養になるタイプ。身近な人への思いやりが深い人です。",
+"月が獅子座の人は、認められたり褒められたりすると心が満たされるタイプ。素直に甘えることも大切な力です。",
+"月が乙女座の人は、身の回りが整っていると気持ちも落ち着くタイプ。役に立てる実感が安心につながります。",
+"月が天秤座の人は、穏やかな人間関係の中で心が安定するタイプ。一人の静かな時間との両立が鍵です。",
+"月が蠍座の人は、心を許した相手とは深く結ばれたいタイプ。感情の波は、信頼できる場所で静かにほどけます。",
+"月が射手座の人は、自由に動ける余白があると気持ちが軽くなるタイプ。新しい景色が心のリセットになります。",
+"月が山羊座の人は、目標や役割があると心が安定するタイプ。成果を認めてもらえると、静かに大きな力を出せます。",
+"月が水瓶座の人は、少し距離のある冷静さで自分を保つタイプ。気の合う仲間との対等な関係に安心します。",
+"月が魚座の人は、人の気持ちを感じ取りやすい、やさしい感受性の持ち主。音楽や物語の世界が心の休息になります。"
+];
+var ASPECT_INFO={
+  join:{ label:"重なり（コンジャンクション）", base:4, msg:"今日の月が、あなたの太陽の近くを通ります。気持ちが一度リセットされて、新しい流れが始まりやすい日。決意や再スタートの小さな一歩にぴったりです。" },
+  harmony:{ label:"調和（トライン／セクスタイル）", base:4, msg:"今日の月とあなたの太陽が、調和の角度を取っています。物事がすんなり進みやすく、人とのやり取りも穏やか。いつもの力を自然に出せる日です。" },
+  tension:{ label:"刺激（スクエア／オポジション）", base:3, msg:"今日の月とあなたの太陽が、刺激し合う角度にあります。少し忙しさや気持ちの揺れを感じるかもしれませんが、それは調整のサイン。深呼吸して、優先順位をひとつに絞ってみて。" },
+  calm:{ label:"穏やか（特別な角度なし）", base:3, msg:"今日の月はあなたの太陽と特別な角度を作らず、穏やかに進んでいます。大きな波のない日こそ、いつものペースと小さな心地よさを大切に。" }
+};
+function aspectClass(diffDeg){
+  var d = Math.abs(rev(diffDeg+180)-180);
+  if(d<=8) return "join";
+  if(Math.abs(d-60)<=8 || Math.abs(d-120)<=8) return "harmony";
+  if(Math.abs(d-90)<=8 || d>=172) return "tension";
+  return "calm";
+}
+/* ---------- Ver.1 から引き継いだ素材（自作リスト） ---------- */
+function digitSum(n){ var s=0; while(n>0){ s+=n%10; n=Math.floor(n/10); } return s; }
+function lifePathNumber(birthKey){ var digits=birthKey.replace(/-/g,""), n=0, i; for(i=0;i<digits.length;i++) n+=Number(digits[i]); while(n>9 && n!==11 && n!==22) n=digitSum(n); return n; }
+var LIFE_PATH_MSG={1:"自分の足で進む力がテーマの数字。今日は「自分で決める」を大切に。",2:"寄り添う力がテーマの数字。今日は聞き役が幸運の鍵に。",3:"表現する力がテーマの数字。今日は楽しむ気持ちを表に出してみて。",4:"土台を築く力がテーマの数字。今日は丁寧さが信頼につながります。",5:"変化を楽しむ力がテーマの数字。今日は新しい風を取り入れてみて。",6:"育てる力がテーマの数字。今日は身近な人への小さな気配りが吉。",7:"深く考える力がテーマの数字。今日は一人の時間が答えをくれます。",8:"実らせる力がテーマの数字。今日は成果を素直に受け取って。",9:"手放して広げる力がテーマの数字。今日は終わらせる勇気も大切に。",11:"ひらめきの数字（マスターナンバー）。今日は直感をメモに残してみて。",22:"大きく形にする数字（マスターナンバー）。今日は夢を手順に落としてみて。"};
+var LUCKY_COLORS=["ラベンダー","ミントグリーン","桜ピンク","スカイブルー","クリームイエロー","コーラル","シルバー","ネイビー","アプリコット","パールホワイト","若草色","藤色"];
+var LUCKY_ITEMS=["ハンカチ","お気に入りの飲み物","小さなノート","イヤホン","ハンドクリーム","折りたたみ傘","本のしおり","腕時計","ポーチ","温かいお茶","鍵につけたキーホルダー","手鏡","マフラーやストール","小さな観葉植物","チョコレートひと粒","新しいペン"];
+var ARCANA=[
+["0 愚者","自由・はじまり","完璧を待たず、軽い気持ちで一歩踏み出してみて。"],["I 魔術師","工夫・スタート","手元にあるものを組み合わせる工夫が、道を開きます。"],["II 女教皇","直感・静けさ","急いで決めず、心の声が落ち着くまで待つ時間も大切に。"],["III 女帝","豊かさ・育てる","受け取ることも、与えることも、どちらも今日の豊かさ。"],["IV 皇帝","安定・責任","やることを絞ると、安心感と成果がついてきます。"],["V 教皇","信頼・学び","信頼できる人の言葉に、ヒントがひとつありそうです。"],["VI 恋人","選択・ときめき","心が動く方を選ぶことが、今日の正解に近いはず。"],["VII 戦車","前進・勢い","決めたら迷わず進む。今日はスピードが味方です。"],["VIII 力","やさしい強さ","力まかせではなく、やさしく続けることが一番の強さ。"],["IX 隠者","内省・探求","静かな時間に、探していた答えの欠片が見つかりそう。"],["X 運命の輪","転機・流れ","流れが変わる兆し。変化を怖がらず、乗ってみて。"],["XI 正義","バランス・誠実","公平に考えることが、後悔のない選択につながります。"],["XII 吊るされた男","見方を変える・待つ","今は動くより、見方を変えることで見えてくるものが。"],["XIII 死神","終わりと再生","ひと区切りは、新しい始まりの合図でもあります。"],["XIV 節制","調和・ほどよさ","無理のないペース配分が、今日を穏やかにします。"],["XV 悪魔","誘惑・気づき","つい流されることには、一度立ち止まって確認を。"],["XVI 塔","気づき・組み直し","予定の変更は、組み直すチャンスとして受け取ってみて。"],["XVII 星","希望・願い","願いは言葉にした瞬間から、少しずつ動き始めます。"],["XVIII 月","ゆらぎ・想像力","不安なときほど結論を急がず、今夜はよく休んで。"],["XIX 太陽","喜び・明るさ","笑顔で過ごすことが、今日いちばんの開運行動。"],["XX 審判","再出発・目覚め","過去の経験が、思わぬ場面で力になってくれます。"],["XXI 世界","完成・達成感","ひとつの区切りを、素直に「よくやった」と認めてあげて。"]];
+var CONCERN_LABEL={ all:"全体", love:"恋愛", work:"仕事・勉強", money:"お金", people:"人間関係" };
+var CONCERN_ADVICE={
+all:["今日は全体のバランスを整える日。ひとつだけ「これをやる」と決めて進めてみて。","欲張らず、優先順位をつけるほど運が味方します。深呼吸を忘れずに。","小さな片づけや整理が、気持ちと運の流れをすっきりさせてくれそう。","誰かの一言に救われる場面がありそう。素直に受け取るのが吉。","夕方以降に良い知らせや、ほっとする時間が訪れる予感。"],
+love:["素直な一言が、相手との距離をやわらかく縮めてくれそう。","相手の言葉を最後まで聞くことが、今日の恋の鍵。","自分磨きの小さな工夫が、思わぬところで目に留まるかも。","焦って答えを出さず、穏やかな時間を一緒に過ごすことを大切に。","懐かしい人や場所から、嬉しいきっかけが生まれる予感。"],
+work:["午前中の集中力が冴える日。大事な作業は早めに片づけて。","確認をひとつ丁寧に。それが信頼を積み上げる一番の近道です。","同僚や仲間への声かけが、仕事の流れを滑らかにしてくれそう。","新しいやり方を試すなら今日。小さく試して様子を見てみて。","抱え込まず相談することが、結果的に一番の時短になります。"],
+money:["今日は大きな買い物より、明細やサブスクの見直しが吉。","「欲しい」と「必要」を一度分けて考えると、良い買い物ができそう。","小さな節約の積み重ねが、月末の安心につながります。","お金の話は焦らず、条件をよく確認してから決めるのが正解。","思わぬところで、使える割引やポイントに気づけるかも。"],
+people:["聞き役に回ると、信頼が深まる日。相づちひとつが魔法になります。","誤解が生まれやすい日でもあります。大事な話は言葉を丁寧に選んで。","久しぶりの人への連絡が、嬉しい展開を連れてきそう。","無理に合わせすぎず、自分のペースを守ることも優しさです。","感謝を言葉にして伝えることが、今日いちばんの開運行動。"]};
+var PLACES=[
+["北海道・札幌",43.06,141.35],
+["青森県・青森",40.82,140.74],
+["岩手県・盛岡",39.70,141.15],
+["宮城県・仙台",38.27,140.87],
+["秋田県・秋田",39.72,140.10],
+["山形県・山形",38.24,140.36],
+["福島県・福島",37.75,140.47],
+["茨城県・水戸",36.34,140.45],
+["栃木県・宇都宮",36.57,139.88],
+["群馬県・前橋",36.39,139.06],
+["埼玉県・さいたま",35.86,139.65],
+["千葉県・千葉",35.61,140.12],
+["東京都・東京",35.68,139.69],
+["神奈川県・横浜",35.44,139.64],
+["新潟県・新潟",37.92,139.06],
+["富山県・富山",36.70,137.21],
+["石川県・金沢",36.59,136.63],
+["福井県・福井",36.07,136.22],
+["山梨県・甲府",35.66,138.57],
+["長野県・長野",36.65,138.18],
+["岐阜県・岐阜",35.39,136.72],
+["静岡県・静岡",34.98,138.38],
+["愛知県・名古屋",35.18,136.91],
+["三重県・津",34.73,136.51],
+["滋賀県・大津",35.00,135.87],
+["京都府・京都",35.01,135.77],
+["大阪府・大阪",34.69,135.50],
+["兵庫県・神戸",34.69,135.20],
+["奈良県・奈良",34.69,135.83],
+["和歌山県・和歌山",34.23,135.17],
+["鳥取県・鳥取",35.50,134.24],
+["島根県・松江",35.47,133.05],
+["岡山県・岡山",34.66,133.92],
+["広島県・広島",34.39,132.46],
+["山口県・山口",34.19,131.47],
+["徳島県・徳島",34.07,134.56],
+["香川県・高松",34.34,134.04],
+["愛媛県・松山",33.84,132.77],
+["高知県・高知",33.55,133.53],
+["福岡県・福岡",33.59,130.40],
+["佐賀県・佐賀",33.25,130.30],
+["長崎県・長崎",32.75,129.87],
+["熊本県・熊本",32.79,130.74],
+["大分県・大分",33.24,131.61],
+["宮崎県・宮崎",31.91,131.42],
+["鹿児島県・鹿児島",31.59,130.56],
+["沖縄県・那覇",26.21,127.68]
+];
+
+/* ================= 占い本体 ================= */
+function nextTensha(fromJ, y, m, d){
+var j = fromJ;
+for(var k=0;k<200;k++){
+var c = civilFromJDN(j);
+var lon = sunLonNoonJST(c.y, c.m, c.d);
+if(isTenshaDay(j, lon)) return { j:j, y:c.y, m:c.m, d:c.d};
+j++;
+}
+return null;
+}
+function buildResult(name, birthKey, timeStr, timeUnknown, placeIdx, concern, today){
+var bp = birthKey.split("-");
+var by = Number(bp[0]), bm = Number(bp[1]), bd = Number(bp[2]);
+var hasTime =!timeUnknown &&!!timeStr;
+var hh = 12, mi = 0;
+if(hasTime){ var tp = timeStr.split(":"); hh = Number(tp[0]); mi = Number(tp[1]||0);}
+var place = PLACES[placeIdx] || PLACES[0];
+var birthJD = jdFromUTC(by, bm, bd, (hh - 9) + mi/60);
+var sun = sunGeo(birthJD), moon = moonGeo(birthJD);
+var natal = {
+sun: signOf(sun.lon), moon: signOf(moon.lon),
+mercury: signOf(planetGeo(birthJD,"mercury").lon), venus: signOf(planetGeo(birthJD,"venus").lon),
+mars: signOf(planetGeo(birthJD,"mars").lon), jupiter: signOf(planetGeo(birthJD,"jupiter").lon),
+saturn: signOf(planetGeo(birthJD,"saturn").lon)
+};
+var asc = null, mc = null;
+if(hasTime){ var am = ascMc(birthJD, place[1], place[2]); asc = signOf(am.asc); mc = signOf(am.mc);}
+/* 日本の暦：出生 */
+var birthJ = jdn(by, bm, bd);
+var birthSunLon = sunLonNoonJST(by, bm, bd);
+var effY = effectiveYear(by, bm, birthSunLon);
+var yIdx = yearPillarIndex(effY);
+var honmei = yearStar(effY);
+var birthKoyomi = {
+yearPillar: pillarName(yIdx), animal: ANIMALS[yIdx%12], dayPillar: pillarName(dayPillarIndex(birthJ)),
+honmei: honmei, honmeiName: STAR_NAMES[honmei], honmeiText: HONMEI_TEXT[honmei],
+sekki: sekkiName(birthSunLon), lifePath: lifePathNumber(birthKey)
+};
+/* 今日 */
+var todayJD = jdFromUTC(today.y, today.m, today.d, 3); /* 正午JST = 03:00 UTC */
+var tSun = sunGeo(todayJD), tMoon = moonGeo(todayJD);
+var phase = moonPhase(todayJD);
+var aspect = aspectClass(tMoon.lon - sun.lon);
+var info = ASPECT_INFO[aspect];
+var todayJ = jdn(today.y, today.m, today.d);
+var tLon = tSun.lon;
+var lunar = solarToLunar(today.y, today.m, today.d);
+var tEffY = effectiveYear(today.y, today.m, tLon);
+var tenshaToday = isTenshaDay(todayJ, tLon);
+var nt = nextTensha(todayJ, today.y, today.m, today.d);
+var todayKoyomi = {
+dayPillar: pillarName(dayPillarIndex(todayJ)), dayStar: STAR_NAMES[dayStar(todayJ)],
+rokuyo: rokuyoName(lunar), choku: chokuName(dayPillarIndex(todayJ)%12, tLon), shuku: shukuName(todayJ),
+lunarLabel: "旧暦" + lunar.year + "年" + (lunar.leap? "閏": "") + lunar.month + "月" + lunar.day + "日",
+sekki: sekkiName(tLon), nextSekki: nextSekkiName(tLon),
+yearPillar: pillarName(yearPillarIndex(tEffY)), yearStarName: STAR_NAMES[yearStar(tEffY)],
+tenshaToday: tenshaToday,
+nextTenshaLabel: nt? (nt.y + "年" + nt.m + "月" + nt.d + "日"): "—"
+};
+/* エンタメ層（決定的ハッシュ） */
+var seed = hashString(birthKey + "|" + today.key + "|" + concern + "|" + aspect);
+var rnd = mulberry32(seed);
+function pick(arr){ return arr[Math.floor(rnd()*arr.length)];}
+function rating(){ var v = info.base + Math.floor(rnd()*3) - 1; return Math.max(1, Math.min(5, v));}
+var scores = { total:rating(), love:rating(), work:rating(), money:rating(), people:rating()};
+var arcana = pick(ARCANA);
+return {
+name: name, natal: natal, asc: asc, mc: mc, hasTime: hasTime, placeName: place[0],
+sunText: SUN_TEXT[natal.sun.idx], moonText: MOON_TEXT[natal.moon.idx],
+birthKoyomi: birthKoyomi,
+todayKoyomi: todayKoyomi,
+todaySun: signOf(tSun.lon), todayMoon: signOf(tMoon.lon), phase: phase,
+aspect: aspect, aspectLabel: info.label, aspectMsg: info.msg,
+scores: scores, advice: pick(CONCERN_ADVICE[concern]), concernLabel: CONCERN_LABEL[concern],
+lifePathMsg: LIFE_PATH_MSG[birthKoyomi.lifePath],
+arcana: { name: arcana[0], keyword: arcana[1], advice: arcana[2]},
+color: pick(LUCKY_COLORS), item: pick(LUCKY_ITEMS), number: 1 + Math.floor(rnd()*99)
+};
+}
+
+/* ================= 画面制御 ================= */
+if (typeof document!== "undefined" && document.getElementById) {
+var today = todayJST();
+var lastShareText = "";
+document.getElementById("todayLabel").textContent = today.label + "の運勢";
+document.getElementById("birthInput").max = today.key;
+var placeSel = document.getElementById("placeInput");
+PLACES.forEach(function(p, i){ var o = document.createElement("option"); o.value = i; o.textContent = p[0]; placeSel.appendChild(o);});
+placeSel.value = String(PLACES.findIndex(function(p){ return p[0].indexOf("東京都") === 0; }));
+function row(label, value){ return '<div class="prow"><span class="pl">' + label + '</span><span class="pv">' + value + '</span></div>';}
+document.getElementById("uranaiForm").addEventListener("submit", function(ev){
+ev.preventDefault();
+var birth = document.getElementById("birthInput").value;
+var err = document.getElementById("formError");
+if(!birth){ err.textContent = "生年月日を入力してください。"; return;}
+var bp = birth.split("-");
+if(bp.length!==3 || Number(bp[0]) < 1900){ err.textContent = "生年月日を正しく入力してください。"; return;}
+err.textContent = "";
+var name = document.getElementById("nameInput").value.trim();
+var timeUnknown = document.getElementById("timeUnknown").checked;
+var timeStr = timeUnknown? "": document.getElementById("timeInput").value;
+var placeIdx = Number(document.getElementById("placeInput").value);
+var concern = document.getElementById("concernInput").value;
+var r = buildResult(name, birth, timeStr, timeUnknown, placeIdx, concern, today);
+document.getElementById("resultDate").textContent = today.label + "の運勢";
+document.getElementById("resultSign").textContent = r.natal.sun.symbol + " 太陽は" + r.natal.sun.name;
+document.getElementById("resultPerson").textContent =
+(r.name? r.name + "さん ｜ ": "") + "本命星 " + r.birthKoyomi.honmeiName + " ｜ ライフパスナンバー " + r.birthKoyomi.lifePath;
+document.getElementById("koyomiBirthRows").innerHTML =
+row("本命星", r.birthKoyomi.honmeiName) +
+row("生まれ年（干支）", r.birthKoyomi.yearPillar + "（" + r.birthKoyomi.animal + "年）") +
+row("生まれた日の干支", r.birthKoyomi.dayPillar + "日") +
+row("生まれた日の節気", r.birthKoyomi.sekki) +
+row("ライフパスナンバー", String(r.birthKoyomi.lifePath));
+document.getElementById("honmeiText").textContent = r.birthKoyomi.honmeiText + " " + r.lifePathMsg;
+var natalHtml =
+row("太陽", r.natal.sun.label) +
+row("月", r.natal.moon.label) +
+row("水星", r.natal.mercury.label) +
+row("金星", r.natal.venus.label) +
+row("火星", r.natal.mars.label) +
+row("木星", r.natal.jupiter.label) +
+row("土星", r.natal.saturn.label);
+if(r.asc){ natalHtml += row("アセンダント（上昇宮）", r.asc.label) + row("MC（天頂）", r.mc.label);}
+document.getElementById("natalRows").innerHTML = natalHtml;
+document.getElementById("sunText").textContent = r.sunText;
+document.getElementById("moonText").textContent = r.moonText;
+document.getElementById("ascNote").textContent = r.hasTime
+? "アセンダントとMCは、出生時刻と出生地（" + r.placeName + "）から計算しました。"
+: "アセンダントとMCは、出生時刻が分かると出せます。時刻不明の場合は、正午（日本時間）で計算した太陽と月の位置を表示しています。";
+var tk = r.todayKoyomi;
+document.getElementById("todayKoyomiRows").innerHTML =
+row("日干支", tk.dayPillar + "日") +
+row("日の九星", tk.dayStar) +
+row("六曜", tk.rokuyo) +
+row("十二直", tk.choku) +
+row("二十八宿", tk.shuku) +
+row("旧暦", tk.lunarLabel) +
+row("節気", tk.sekki + "（次は" + tk.nextSekki + "）") +
+row("吉日", tk.tenshaToday? "今日は天赦日です": "次の天赦日：" + tk.nextTenshaLabel);
+document.getElementById("yearTheme").textContent =
+"今年は" + tk.yearPillar + "・" + tk.yearStarName + "の年。年のテーマは、その年の九星が静かに色づける一年の空気です。焦らず、自分のペースで実らせる年に。";
+document.getElementById("todaySky").textContent =
+"今日の空：太陽は" + r.todaySun.label + "、月は" + r.todayMoon.label + "（" + r.phase.name + "・月齢約" + r.phase.age.toFixed(1) + "）。";
+document.getElementById("aspectText").textContent = "今日の月とあなたの太陽の角度：" + r.aspectLabel + " ― " + r.aspectMsg;
+var rowsHtml = [["総合運",r.scores.total],["恋愛運",r.scores.love],["仕事・勉強運",r.scores.work],["金運",r.scores.money],["人間関係運",r.scores.people]];
+document.getElementById("scores").innerHTML = rowsHtml.map(function(x){
+return '<div class="score"><span>' + x[0] + '</span><span class="stars2" aria-label="5つ星中' + x[1] + '">' + starText(x[1]) + '</span></div>';
+}).join("");
+document.getElementById("concernAdvice").textContent = "" + r.advice;
+document.getElementById("arcanaName").textContent = r.arcana.name;
+document.getElementById("arcanaKeyword").textContent = r.arcana.keyword;
+document.getElementById("arcanaAdvice").textContent = r.arcana.advice;
+document.getElementById("luckyColor").textContent = r.color;
+document.getElementById("luckyItem").textContent = r.item;
+document.getElementById("luckyNumber").textContent = r.number;
+lastShareText =
+"🔮 星降る占い 本格版｜" + today.label + "の運勢\n" +
+(r.name? r.name + "さん：": "") + "太陽 " + r.natal.sun.name + "／本命星 " + r.birthKoyomi.honmeiName + "（" + r.birthKoyomi.yearPillar + "生まれ）\n" +
+"今日の暦：" + tk.dayPillar + "日・" + tk.dayStar + "・" + tk.rokuyo + "・" + tk.choku + "・" + tk.shuku + "\n" +
+"総合運 " + starText(r.scores.total) + "\n" + r.aspectMsg + "\n" +
+"今日の一枚：" + r.arcana.name + "（" + r.arcana.keyword + "）\n" +
+"ラッキーカラー：" + r.color + "／アイテム：" + r.item + "／ナンバー：" + r.number + "\n" +
+"※娯楽用の占いです";
+document.getElementById("copyStatus").textContent = "";
+document.getElementById("inputPanel").classList.add("hidden");
+document.getElementById("resultPanel").classList.remove("hidden");
+window.scrollTo({top:0, behavior:"smooth"});
+});
+document.getElementById("backBtn").addEventListener("click", function(){
+document.getElementById("resultPanel").classList.add("hidden");
+document.getElementById("inputPanel").classList.remove("hidden");
+window.scrollTo({top:0, behavior:"smooth"});
+});
+document.getElementById("copyBtn").addEventListener("click", function(){
+var status = document.getElementById("copyStatus");
+function done(){ status.textContent = "コピーしました。そのまま貼り付けてシェアできます。";}
+function fallback(){
+var ta = document.createElement("textarea");
+ta.value = lastShareText; document.body.appendChild(ta); ta.select();
+try { document.execCommand("copy"); done();}
+catch(e){ status.textContent = "コピーできませんでした。結果をスクリーンショットでシェアしてみてください。";}
+document.body.removeChild(ta);
+}
+if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(lastShareText).then(done, fallback);}
+else { fallback();}
+});
+}
+</script>
+</body></html>
